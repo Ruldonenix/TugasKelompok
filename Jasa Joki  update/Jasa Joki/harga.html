@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Joki dan Rawat Akun - Harga</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Tombol Back ala Get Started */
+        .back-button {
+            background: #a370f0;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 0.8em;
+            border: none;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            position: relative;
+            height: 2.5em;
+            padding: 0 1.2em;
+            cursor: pointer;
+            box-shadow: inset 0 0 1.2em -0.5em #714da6;
+            overflow: hidden;
+        }
+
+        .back-button .icon {
+            background: white;
+            margin-left: 0.5em;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 2em;
+            width: 2em;
+            border-radius: 0.6em;
+            box-shadow: 0.1em 0.1em 0.6em 0.2em #7b52b9;
+            right: 0.3em;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover .icon {
+            width: calc(100% - 0.6em);
+        }
+
+        .back-button .icon svg {
+            width: 1em;
+            transition: transform 0.3s;
+            color: #7b52b9;
+        }
+
+        .back-button:hover .icon svg {
+            transform: translateX(0.1em);
+        }
+
+        .back-button:active .icon {
+            transform: scale(0.95);
+        }
+
+        /* Header */
+        .header {
+            background-color: #212529;
+            padding: 15px 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-list a {
+            color: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-list a:hover,
+        .nav-list a.active {
+            background-color: #007bff;
+            color: #f8f9fa;
+        }
+
+        /* Main */
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        section {
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-align: center;
+            color: #212529;
+            margin-bottom: 25px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h4 {
+            color: #212529;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #ffc107;
+            padding-bottom: 10px;
+        }
+
+        .price-tag {
+            font-size: 1.8em;
+            color: #28a745;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .detail-list {
+            text-align: left;
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .card a {
+            display: inline-block;
+            background-color: #007bff;
+            color: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #212529;
+            color: #f8f9fa;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-list {
+                flex-direction: column;
+            }
+
+            .nav-list a {
+                margin: 5px 0;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <button class="back-button" onclick="goBack()">
+            ← Kembali
+            <div class="icon">
+                <svg height="24" width="24" viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0z" fill="none"></path>
+                    <path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"
+                        fill="currentColor"></path>
+                </svg>
+            </div>
+        </button>
+
+        <nav class="nav">
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="harga.html" class="active">Harga</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="daftar-harga">
+            <h2>Daftar Harga Jasa Akun</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Pilihan paket terjangkau untuk berbagai kebutuhan game Anda.</p>
+
+            <div class="cards-container">
+                <div class="card price-card">
+                    <h4>PAKET HARIAN</h4>
+                    <p class="price-tag">Rp 15.000</p>
+                    <ul class="detail-list">
+                        <li>✅ Daily Quest</li>
+                        <li>✅ Pemakaian Energy</li>
+                    </ul>
+                    <a href="kontak.html">Pesan Sekarang</a>
+                </div>
+
+                <div class="card price-card">
+                    <h4>PAKET MINGGUAN</h4>
+                    <p class="price-tag">Rp 110.000</p>
+                    <ul class="detail-list">
+                        <li>✅ Daily Quest</li>
+                        <li>✅ Pemakaian Energy</li>
+                        <li>✅ Clear Konten End Game 1x</li>
+                    </ul>
+                    <a href="kontak.html">Pesan Sekarang</a>
+                </div>
+
+                <div class="card price-card">
+                    <h4>PAKET BULANAN VIP (FULL SERVICE)</h4>
+                    <p class="price-tag">Rp 700.000</p>
+                    <p>Jaminan Perawatan Penuh 30 Hari</p>
+                    <ul class="detail-list">
+                        <li>✅ Daily Quest</li>
+                        <li>✅ Pemakaian Energy</li>
+                        <li>✅ Clear Konten End Game 4x</li>
+                        <li>✅ Farming Material</li>
+                        <li>✅ Clear Event</li>
+                        <li>✅ Eksplorasi</li>
+                        <li>✅ Clear Main/Side Quest</li>
+                    </ul>
+                    <a href="kontak.html">Konsultasi Tugas</a>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 50px; font-style: italic;">
+                **Catatan: Harga di atas adalah harga rata-rata. Harga final ditentukan berdasarkan tingkat kesulitan akun Anda.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Jasa Rawat Akun.</p>
+    </footer>
+
+    <script>
+        function goBack() {
+            if (document.referrer !== "") {
+                window.history.back();
+            } else {
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+
+</html>

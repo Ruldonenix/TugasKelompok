@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Joki dan Rawat Akun - Tentang Kami</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- Tombol Back Konsisten --- */
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between; /* tombol kiri, menu kanan */
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        .back-button {
+            background: #a370f0;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 0.6em;
+            border: none;
+            display: flex;
+            align-items: center;
+            height: 2em;
+            padding: 0 0.8em;
+            cursor: pointer;
+            box-shadow: inset 0 0 1em -0.5em #714da6;
+            position: relative;
+        }
+
+        .back-button .icon {
+            background: white;
+            margin-left: 0.4em;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 1.6em;
+            width: 1.6em;
+            border-radius: 0.5em;
+            box-shadow: 0.1em 0.1em 0.5em 0.1em #7b52b9;
+            right: 0.2em;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover .icon {
+            width: calc(100% - 0.5em);
+        }
+
+        .back-button .icon svg {
+            width: 0.9em;
+            color: #7b52b9;
+            transition: transform 0.3s;
+        }
+
+        .back-button:hover .icon svg {
+            transform: translateX(0.1em);
+        }
+
+        .back-button:active .icon {
+            transform: scale(0.95);
+        }
+
+        /* --- Animasi Section --- */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .slide-up {
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 1s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* --- Card Layout --- */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #212529;
+            color: #f8f9fa;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-list {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+                padding-top: 10px;
+            }
+
+            .nav-list a {
+                width: 100%;
+                text-align: left;
+                padding: 8px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <button class="back-button" onclick="goBack()">
+                ← Kembali
+                <div class="icon">
+                    <svg height="24" width="24" viewBox="0 0 24 24">
+                        <path d="M0 0h24v24H0z" fill="none"></path>
+                        <path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z"
+                            fill="currentColor"></path>
+                    </svg>
+                </div>
+            </button>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="layanan.html">Layanan</a></li>
+                    <li><a href="harga.html">Harga</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
+                    <li><a href="tentang.html" class="active">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section fade-in slide-up">
+            <h1>Tentang Kami</h1>
+            <p>Pelajari lebih lanjut tentang jasa kami dan tim profesional yang siap membantu Anda.</p>
+        </section>
+
+        <section class="why-us-section fade-in slide-up">
+            <h2>Siapa Kami?</h2>
+            <p>Kami adalah tim ahli dalam jasa joki dan rawat akun game, dengan pengalaman bertahun-tahun di industri ini.
+                Kami berkomitmen memberikan layanan terbaik dengan keamanan dan kepuasan pelanggan sebagai prioritas.</p>
+        </section>
+
+        <section class="services-section fade-in slide-up">
+            <h2>Misi Kami</h2>
+            <p>Membantu gamer menikmati permainan tanpa repot, dengan layanan aman, cepat, dan terjangkau.</p>
+
+            <div class="cards-container">
+                <div class="card">
+                    <h4>Tim Profesional</h4>
+                    <p>Tim berpengalaman dan menguasai berbagai game.</p>
+                </div>
+                <div class="card">
+                    <h4>Komitmen Keamanan</h4>
+                    <p>Kami menjaga privasi dan keamanan akun Anda.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Jasa Rawat Akun.</p>
+    </footer>
+
+    <script>
+        function goBack() {
+            if (document.referrer !== "") {
+                window.history.back();
+            } else {
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+
+</html>
