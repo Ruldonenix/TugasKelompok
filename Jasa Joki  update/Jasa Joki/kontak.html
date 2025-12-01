@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Joki dan Rawat Akun - Kontak</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* --- Variabel Warna Global --- */
+        :root {
+            --primary-color: #007bff;
+            --accent-color: #ffc107;
+            --dark-bg: #212529;
+            --light-text: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Reset Dasar --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f4f4f9;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--dark-bg);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Header & Navigasi --- */
+        .header {
+            background-color: var(--dark-bg);
+            padding: 15px 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-list a {
+            color: var(--light-text);
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-list a:hover,
+        .nav-list a.active {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+        }
+
+        /* --- Back Button ala Get Started --- */
+        .back-button {
+            background: #a370f0;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 0.8em;
+            border: none;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            position: relative;
+            height: 2.5em;
+            padding: 0 1.2em;
+            cursor: pointer;
+            box-shadow: inset 0 0 1.2em -0.5em #714da6;
+            overflow: hidden;
+        }
+
+        .back-button .icon {
+            background: white;
+            margin-left: 0.5em;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 2em;
+            width: 2em;
+            border-radius: 0.6em;
+            box-shadow: 0.1em 0.1em 0.6em 0.2em #7b52b9;
+            right: 0.3em;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover .icon {
+            width: calc(100% - 0.6em);
+        }
+
+        .back-button .icon svg {
+            width: 1em;
+            transition: transform 0.3s;
+            color: #7b52b9;
+        }
+
+        .back-button:hover .icon svg {
+            transform: translateX(0.1em);
+        }
+
+        .back-button:active .icon {
+            transform: scale(0.95);
+        }
+
+        /* --- Main Content --- */
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        section {
+            padding: 30px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            text-align: center;
+            color: var(--dark-bg);
+            margin-bottom: 25px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 40px auto 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .contact-form button {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: #0056b3;
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-bottom: 10px;
+                position: relative;
+            }
+
+            .nav-toggle {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 5px;
+            }
+
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 10px;
+                padding-top: 10px;
+                border-top: 1px solid #444;
+            }
+
+            .nav-list.active {
+                display: flex;
+            }
+
+            .nav-list a {
+                display: block;
+                padding: 10px 20px;
+                width: 100%;
+                text-align: left;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <!-- Tombol Back di kiri atas -->
+        <button class="back-button" onclick="goBack()">
+            ← Kembali
+            <div class="icon">
+                <svg height="24" width="24" viewBox="0 0 24 24">
+                    <path d="M0 0h24v24H0z" fill="none"></path>
+                    <path d="M16.172 11l-5.364-5.364 1.414-1.414L20 12l-7.778 7.778-1.414-1.414L16.172 13H4v-2z" fill="currentColor"></path>
+                </svg>
+            </div>
+        </button>
+
+        <nav class="nav">
+            <ul class="nav-list" id="navList">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="harga.html">Harga</a></li>
+                <li><a href="kontak.html" class="active">Kontak</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="kontak-info">
+            <h2>Hubungi Kami</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Kami siap melayani Anda. Pilih metode kontak favorit Anda.</p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <p class="feature-title">📞 WhatsApp</p>
+                    <p>Hubungi kami melalui WhatsApp untuk diskusi detail.</p>
+                    <p>+62 8354313111</p>
+                </div>
+                <div class="feature-card">
+                    <p class="feature-title">📧 Email</p>
+                    <p>Untuk pertanyaan formal, kerjasama, atau keluhan, kirimkan email.</p>
+                    <p>daud@email.com</p>
+                </div>
+                <div class="feature-card">
+                    <p class="feature-title">💬 Instagram</p>
+                    <p>Lihat update harian kami dan kirim pesan langsung.</p>
+                    <p>young.zarvis</p>
+                </div>
+            </div>
+
+            <h3>Kirim Pesan Langsung</h3>
+            <div class="contact-form">
+                <form action="#" method="POST">
+                    <label for="nama">Nama Anda:</label>
+                    <input type="text" id="nama" name="nama" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="game">Game yang Dimainkan:</label>
+                    <input type="text" id="game" name="game" required>
+
+                    <label for="pesan">Detail Jasa yang Dibutuhkan:</label>
+                    <textarea id="pesan" name="pesan" rows="5" required></textarea>
+
+                    <button type="submit">Kirim Permintaan</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Jasa Rawat Akun.</p>
+    </footer>
+
+    <script>
+        function goBack() {
+            if (document.referrer !== "") {
+                window.history.back();
+            } else {
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+
+</html>
